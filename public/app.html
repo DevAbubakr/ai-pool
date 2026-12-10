@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <title>AI Pool Chat</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <!-- Chap tepada: ☰ tugmasi – chatlar tarixini ochadi -->
+      <button class="icon-btn" id="btn-history" type="button" aria-label="Chatlar tarixi" aria-expanded="false" aria-controls="drawer-history">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="title">
+        <span class="brand">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0f766e"/><path d="M9 11h8a4 4 0 0 1 0 8H9m14-8v8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="brand-text">AI Pool</span>
+        </span>
+        <span class="chat-title" id="chat-title"></span>
+      </div>
+      <button class="icon-btn" id="btn-new" type="button" aria-label="Yangi chat" title="Yangi chat">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+      <!-- O'ng tepada: API menyusini ochuvchi tugma -->
+      <button class="api-btn" id="btn-api" type="button" data-state="none" aria-expanded="false" aria-controls="drawer-api">
+        <span class="pip" aria-hidden="true"></span>
+        <span>API</span>
+        <span class="count" id="api-count"></span>
+      </button>
+      <button class="avatar-btn" id="btn-user" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Profil menyusi">?</button>
+      <div class="menu" id="user-menu" role="menu" hidden></div>
+    </header>
+
+    <div class="stage" id="stage">
+      <!-- Chatlar tarixi -->
+      <aside class="drawer left" id="drawer-history" aria-label="Chatlar tarixi" inert>
+        <div class="drawer-head">
+          <h2>Chatlar</h2>
+          <button class="icon-btn" type="button" data-close="history" aria-label="Yopish"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        </div>
+        <div class="history-top">
+          <button class="btn primary block" type="button" id="history-new">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Yangi chat
+          </button>
+          <input class="input" id="history-search" type="search" placeholder="Chatlardan qidirish" aria-label="Chatlardan qidirish" autocomplete="off">
+        </div>
+        <div class="history-list" id="history-list"></div>
+      </aside>
+
+      <!-- Asosiy chat -->
+      <main class="main">
+        <div class="messages" id="messages"><div class="thread" id="thread"></div></div>
+        <div class="composer-wrap">
+          <form class="composer" id="composer" autocomplete="off">
+            <div class="chips" id="pending" hidden></div>
+            <label class="sr-only" for="prompt">Xabar</label>
+            <textarea id="prompt" rows="1" placeholder="Savolingizni yozing…" maxlength="100000"></textarea>
+            <div class="composer-bar">
+              <button class="icon-btn" id="btn-attach" type="button" aria-label="Fayl, rasm yoki video biriktirish" title="Fayl, rasm yoki video">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5l-8 8a5 5 0 0 1-7-7l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7L9.5 17.2a1.7 1.7 0 0 1-2.4-2.4l7.3-7.3"/></svg>
+              </button>
+              <input id="file-input" type="file" multiple hidden accept="image/*,video/*,application/pdf,.txt,.md,.csv,.json,.js,.ts,.py,.html,.css,.xml,.yml,.yaml,.log,.sql,.java,.c,.cpp,.go,.rs,.php,.sh">
+              <span class="grow" id="composer-hint">Rasm, PDF, matn/kod va video</span>
+              <button class="send-btn" id="btn-send" type="submit" aria-label="Yuborish" disabled></button>
+            </div>
+          </form>
+        </div>
+      </main>
+
+      <div class="scrim" id="scrim"></div>
+
+      <!-- API kalitlar menyusi -->
+      <aside class="drawer right" id="drawer-api" aria-label="API kalitlar" inert>
+        <div class="drawer-head">
+          <h2>API kalitlar</h2>
+          <button class="icon-btn" type="button" data-close="api" aria-label="Yopish"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        </div>
+        <div class="panel-tabs">
+          <div class="tabs" role="tablist" aria-label="API bo'limlari">
+            <button type="button" role="tab" id="ptab-keys" aria-selected="true">Kalitlar</button>
+            <button type="button" role="tab" id="ptab-usage" aria-selected="false">Ishlatish tarixi</button>
+          </div>
+        </div>
+        <div class="panel-body" id="panel-body" role="tabpanel"></div>
+      </aside>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <dialog id="profile-dialog" aria-label="Profil"></dialog>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

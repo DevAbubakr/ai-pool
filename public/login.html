@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kirish — AI Pool Chat</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="auth-page">
+    <section class="auth-intro">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#3cc4b6"/><path d="M9 11h8a4 4 0 0 1 0 8H9m14-8v8" fill="none" stroke="#05201d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        AI Pool Chat
+      </div>
+      <h1>Bitta kalit tugasa, suhbat to'xtamaydi</h1>
+      <p>Claude va OpenAI kalitlaringizni navbatga qo'ying. Birinchisining limiti tugasa, so'rov o'zi keyingisiga o'tadi.</p>
+      <ol class="relay" aria-label="Kalitlar navbati namunasi">
+        <li class="done"><span class="dot">1</span><span><span class="name">Claude · asosiy</span><br><span class="sub">balans tugadi</span></span><span class="state">tugadi</span></li>
+        <li class="live"><span class="dot">2</span><span><span class="name">OpenAI · jamoa</span><br><span class="sub">javob yozmoqda</span></span><span class="state">ishlayapti</span></li>
+        <li><span class="dot">3</span><span><span class="name">Claude · zaxira</span><br><span class="sub">kutmoqda</span></span><span class="state">navbatda</span></li>
+      </ol>
+    </section>
+
+    <section class="auth-form-wrap">
+      <div class="auth-card">
+        <div class="tabs" role="tablist" aria-label="Kirish yoki ro'yxatdan o'tish">
+          <button type="button" role="tab" id="tab-login" aria-selected="true" aria-controls="form-login">Kirish</button>
+          <button type="button" role="tab" id="tab-register" aria-selected="false" aria-controls="form-register">Ro'yxatdan o'tish</button>
+        </div>
+
+        <form id="form-login" role="tabpanel" aria-labelledby="tab-login" novalidate>
+          <h2>Qaytganingiz bilan</h2>
+          <p class="lead">Foydalanuvchi nomi yoki email bilan kiring.</p>
+          <p class="form-error" hidden></p>
+          <div class="field">
+            <label for="login-id">Foydalanuvchi nomi yoki email</label>
+            <input class="input" id="login-id" name="login" autocomplete="username" required>
+          </div>
+          <div class="field">
+            <label for="login-pw">Parol</label>
+            <input class="input" id="login-pw" name="password" type="password" autocomplete="current-password" required>
+          </div>
+          <button class="btn primary block" type="submit">Kirish</button>
+        </form>
+
+        <form id="form-register" role="tabpanel" aria-labelledby="tab-register" novalidate hidden>
+          <h2>Yangi profil</h2>
+          <p class="lead">Foydalanuvchi nomi yoki emaildan kamida bittasi kerak.</p>
+          <p class="form-error" hidden></p>
+          <div class="field">
+            <label for="reg-name">Ismingiz</label>
+            <input class="input" id="reg-name" name="display_name" autocomplete="name" maxlength="40">
+          </div>
+          <div class="field">
+            <label for="reg-user">Foydalanuvchi nomi</label>
+            <input class="input" id="reg-user" name="username" autocomplete="username" maxlength="24" autocapitalize="none">
+            <span class="hint">3–24 belgi: harf, raqam, nuqta yoki _</span>
+          </div>
+          <div class="field">
+            <label for="reg-email">Email</label>
+            <input class="input" id="reg-email" name="email" type="email" autocomplete="email">
+          </div>
+          <div class="field">
+            <label for="reg-pw">Parol</label>
+            <input class="input" id="reg-pw" name="password" type="password" autocomplete="new-password" minlength="8">
+            <span class="hint">Kamida 8 belgi</span>
+          </div>
+          <button class="btn primary block" type="submit">Profil yaratish</button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/js/login.js"></script>
+</body>
+</html>
