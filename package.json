@@ -1,0 +1,25 @@
+{
+  "name": "ai-pool-chat",
+  "version": "1.0.0",
+  "description": "Mini AI chatbot: har bir foydalanuvchi o'z Claude/OpenAI API kalitlari bilan ishlaydi, limit tugasa keyingi kalitga avtomatik o'tadi",
+  "main": "server.js",
+  "private": true,
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node tests/e2e.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^13.0.3",
+    "cookie-parser": "^1.4.7",
+    "express": "^4.22.3",
+    "express-rate-limit": "^8.7.1",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "multer": "^2.4.0"
+  }
+}
